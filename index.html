@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Agro-Product Tech: Oil Palm Ripening</title>
+    <!-- Tailwind CSS for sleek styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js for smooth animations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 md:p-8 text-white">
+            <p class="text-emerald-200 text-sm font-semibold tracking-wider uppercase">SFP: Agro Product Technology</p>
+            <h1 class="text-2xl md:text-4xl font-bold mt-1">Applying Derivatives to Malaysian Palm Oil Synthesis</h1>
+            <p class="text-emerald-100 mt-2 text-sm md:text-base max-w-3xl">
+                Optimizing harvest windows by analyzing the rate of lipid accumulation using calculus.
+            </p>
+        </div>
+
+        <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Side: Scenario & Math Formulas -->
+            <div class="lg:col-span-1 space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold text-emerald-800 border-b-2 border-emerald-100 pb-2">The Bioscience Problem</h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        In oil palm (*Elaeis guineensis*) processing, harvesting too early results in low oil yield, while harvesting too late leads to high Free Fatty Acids (FFA) which degrades oil quality. 
+                    </p>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        By modeling the oil accumulation percentage over Weeks After Anthesis (WAA), we use the <strong>first derivative $f'(x)$</strong> to find the exact moment oil production peaks.
+                    </p>
+                </div>
+
+                <!-- Mathematical Modeling -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                    <h3 class="font-semibold text-slate-700">Mathematical Model</h3>
+                    
+                    <div>
+                        <span class="text-xs font-bold text-emerald-700 block uppercase tracking-wider">Oil Accumulation Function $f(x)$</span>
+                        <div class="bg-white p-2 rounded border border-slate-200 font-mono text-xs my-1 text-center">
+                            f(x) = 75 / (1 + e^(-0.4 * (x - 16)))
+                        </div>
+                        <p class="text-xs text-slate-500">Models total oil % relative to dry mesocarp mass over time $x$ (weeks).</p>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-bold text-teal-700 block uppercase tracking-wider">Rate of Accumulation $f'(x)$</span>
+                        <div class="bg-white p-2 rounded border border-slate-200 font-mono text-xs my-1 text-center">
+                            f'(x) = 30 * e^(-0.4*(x-16)) / (1 + e^(-0.4*(x-16)))²
+                        </div>
+                        <p class="text-xs text-slate-500">Calculates the exact speed of oil synthesis (% per week) at week $x$.</p>
+                    </div>
+                </div>
+
+                <!-- Data Reference -->
+                <div class="text-xs text-slate-400 italic">
+                    <strong>Realistic Data Baseline:</strong> Inspired by lipid accumulation profiles established in Malaysian palm oil research matrices (e.g., *MPOB (Malaysian Palm Oil Board) Kelapa Sawit Journal / physiological maturity metrics*).
+                </div>
+            </div>
+
+            <!-- Right Side: Interactive Chart & Dynamic Output -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Interactive Graph Container -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative">
+                    <div class="absolute top-2 right-4 text-xs text-amber-600 font-medium animate-pulse bg-amber-50 px-2 py-0.5 rounded-full">
+                        💡 Click anywhere on the line!
+                    </div>
+                    <canvas id="growthChart" class="w-full h-64 md:h-80"></canvas>
+                </div>
+
+                <!-- Interactive Display Card -->
+                <div id="analysis-card" class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-5 rounded-xl shadow-md transition-all duration-300 transform">
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-3">Real-time Calculus Analysis</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 border-b border-slate-700 pb-4 mb-4">
+                        <div>
+                            <p class="text-slate-400 text-xs">Time Selected ($x$):</p>
+                            <p class="text-xl font-bold"><span id="out-week">16.0</span> <span class="text-xs font-normal text-slate-400">Weeks</span></p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400 text-xs">Total Oil Content $f(x)$:</p>
+                            <p class="text-xl font-bold text-emerald-300"><span id="out-oil">37.5</span>%</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-slate-400 text-xs">Rate of Oil Production $f'(x)$ [The Derivative]:</p>
+                        <p class="text-2xl font-black text-teal-300 mt-1">
+                            +<span id="out-derivative">7.50</span> <span class="text-sm font-medium text-slate-400">% increase / week</span>
+                        </p>
+                    </div>
+
+                    <!-- Layman's Explanation -->
+                    <div class="mt-4 bg-slate-700/50 p-3 rounded-lg border border-slate-600/50 text-sm">
+                        <span class="font-semibold text-amber-300">What this means:</span> 
+                        <span id="out-explanation" class="text-slate-200">At this point, the fruit bunch is rapidly generating oil. Every week that passes adds a significant amount of value to the harvest.</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-slate-100 px-6 py-4 text-center text-xs text-slate-500 border-t border-slate-200">
+            Interactive Calculator Platform • Designed for Agro Product Technology Undergraduates.
+        </div>
+    </div>
+
+    <!-- Logic Script for Calculations and Chart.js -->
+    <script>
+        // Generating data points from Week 8 to Week 24
+        const labels = [];
+        const f_x_data = [];
+        const f_prime_data = [];
+
+        for (let x = 8; x <= 24; x += 0.5) {
+            labels.push(x.toFixed(1));
+            
+            // Logistic function f(x)
+            const fx = 75 / (1 + Math.exp(-0.4 * (x - 16)));
+            f_x_data.push(fx.toFixed(2));
+
+            // Derivative f'(x)
+            const expTerm = Math.exp(-0.4 * (x - 16));
+            const fPrime = (30 * expTerm) / Math.pow(1 + expTerm, 2);
+            f_prime_data.push(fPrime.toFixed(2));
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Total Oil Percentage f(x)',
+                        data: f_x_data,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: "Oil Synthesis Speed f'(x) (Derivative)",
+                        data: f_prime_data,
+                        borderColor: '#14b8a6',
+                        borderDash: [5, 5],
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: { mode: 'index', intersect: false }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Weeks After Anthesis (WAA)', font: { weight: 'bold' } }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Total Oil (% of Dry Mesocarp)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 80
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Rate of Change (% increase / week)', font: { weight: 'bold' } },
+                        grid: { drawOnChartArea: false },
+                        min: 0,
+                        max: 10
+                    }
+                },
+                onClick: (e) => {
+                    const points = growthChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (points.length) {
+                        const index = points[0].index;
+                        const week = parseFloat(labels[index]);
+                        const oil = parseFloat(f_x_data[index]);
+                        const derivative = parseFloat(f_prime_data[index]);
+
+                        updateDashboard(week, oil, derivative);
+                    }
+                }
+            }
+        });
+
+        // Function to update user interface text dynamically
+        function updateDashboard(week, oil, derivative) {
+            document.getElementById('out-week').innerText = week.toFixed(1);
+            document.getElementById('out-oil').innerText = oil.toFixed(1);
+            document.getElementById('out-derivative').innerText = derivative.toFixed(2);
+
+            let explanation = "";
+
+            if (week < 13) {
+                explanation = "Early stage formation. The fruit is mostly developing its kernel shell; the derivative is very low because lipid processing enzymes haven't kicked into high gear yet.";
+            } else if (week >= 13 && week <= 18) {
+                if (derivative > 7.0) {
+                    explanation = `CRITICAL WINDOW! The derivative peaks at around ${derivative}%/week here. The oil synthesis pathway is working at maximum biological velocity. Do not harvest yet, as every day adds massive oil content.`;
+                } else {
+                    explanation = "Rapid oil synthesis is underway. The derivative is accelerating upward quickly, indicating a massive spike in fatty acid deposition inside the mesocarp.";
+                }
+            } else {
+                explanation = `Plateau phase. Total oil is high (${oil}%), but the derivative drops down to ${derivative}%/week. Because the rate of change is slowing down to near zero, biological synthesis has stopped. Harvesting should happen immediately before FFA increases.`;
+            }
+
+            document.getElementById('out-explanation').innerText = explanation;
+            
+            // Visual pulse feedback on click
+            const card = document.getElementById('analysis-card');
+            card.classList.add('scale-[1.02]');
+            setTimeout(() => card.classList.remove('scale-[1.02]'), 150);
+        }
+    </script>
+</body>
+</html>
